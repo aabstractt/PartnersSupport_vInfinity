@@ -1,0 +1,18 @@
+Alexpolu:
+  display-name: '&r&l&5Alexpolu8'
+  slot: 14
+  clicks: 0
+  reward-commands:
+    - cr give Airdrops "<player>" 1
+ElTioTomate:
+  display-name: §r§l§5ElTioTomate
+  slot: 31
+  clicks: 0
+  reward-commands:
+    - cr give Airdrops "<player>" 1
+Darlinghz:
+  display-name: '&r&l&bDarlinhz'
+  slot: 12
+  clicks: 0
+  reward-commands:
+    - cr give airdrops "<player>" 1

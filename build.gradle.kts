@@ -11,9 +11,6 @@ plugins {
     alias(libs.plugins.nukkitPluginYAML)
 }
 
-group = "it.bitrule.phoenix"
-version = findProperty("release") as String
-
 apply<ASpotlessPlugin>()
 apply<PublishPlugin>()
 apply<CommonPlugin>()
@@ -21,16 +18,17 @@ apply(plugin = "java")
 
 repositories {
     mavenLocal()
-    maven("https://repo.unnamed.team/repository/unnamed-public/")
 }
 
 dependencies {
     compileOnly(libs.annotations.get())
-    compileOnly(libs.powernukkitx.get())
-    compileOnly(libs.cyrusServer.get())
-    compileOnly(libs.cyrusShared.get())
-    compileOnly(libs.mongodb.get())
-    implementation("team.unnamed:inject:2.0.0")
+    compileOnly(libs.mot.get())
+
+    compileOnly(libs.commandapiNukkit.get())
+    compileOnly(libs.stray.common.get())
+    compileOnly(libs.miwiklark.get())
+    compileOnly(libs.menuapi.get())
+    compileOnly(libs.chorpi.get())
 
     compileOnly(libs.lombok.get())
     annotationProcessor(libs.lombok.get())
@@ -70,12 +68,12 @@ java {
 }
 
 nukkit {
-    main = "it.bitrule.phoenix.Phoenix"
+    main = "it.bitrule.chorpi.support.ChorpiPlugin"
     api = listOf("1.0.0")
     version = "${project.version}"
     authors = listOf("bitrule")
     description = "${findProperty("plugin-description")}"
     name = "${findProperty("plugin-name")}"
 
-    softDepend = listOf("Cyrus")
+    softDepend = listOf("Chorpi", "MenuAPI")
 }

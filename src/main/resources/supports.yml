@@ -3,16 +3,22 @@ Alexpolu:
   slot: 14
   clicks: 0
   reward-commands:
-    - cr give Airdrops "<player>" 1
+    - cr give partnerpackage "<player>" 5
 ElTioTomate:
   display-name: §r§l§5ElTioTomate
-  slot: 31
+  slot: 30
   clicks: 0
   reward-commands:
-    - cr give Airdrops "<player>" 1
+    - cr give partnerpackage "<player>" 5
 Darlinghz:
   display-name: '&r&l&bDarlinhz'
   slot: 12
   clicks: 0
   reward-commands:
-    - cr give airdrops "<player>" 1
+    - cr give partnerpackage "<player>" 5
+Debanting:
+  display-name: '&r&l&3Debanting'
+  slot: 32
+  clicks: 0
+  reward-commands:
+    - cr give partnerpackage "<player>" 5

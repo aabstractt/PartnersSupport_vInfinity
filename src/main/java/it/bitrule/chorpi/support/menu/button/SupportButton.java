@@ -73,6 +73,10 @@ public final class SupportButton implements Button, ButtonClickable {
 
         this.support.setClickCount(this.support.getClickCount() + 1);
 
+        source.sendMessage(TextFormat.colorize("&r&6You have supported " + this.support.getColouredName() + "&r&6!"));
+
+        ChorpiPlugin.getInstance().getMainSupportMenu().load();
+
         Promise.runAsync(() -> Miwiklark.getRepository(ProfileModel.class).save(profileModel));
 
         for (String command : this.support.getRewardCommands()) {

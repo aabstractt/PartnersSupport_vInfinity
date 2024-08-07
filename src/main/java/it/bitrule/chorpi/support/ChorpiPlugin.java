@@ -9,6 +9,7 @@ import it.bitrule.chorpi.Chorpi;
 import it.bitrule.chorpi.support.command.SupportCommand;
 import it.bitrule.chorpi.support.listener.PlayerAsyncPreLoginListener;
 import it.bitrule.chorpi.support.listener.PlayerQuitListener;
+import it.bitrule.chorpi.support.listener.ServerResetListener;
 import it.bitrule.chorpi.support.menu.MainSupportMenu;
 import it.bitrule.chorpi.support.object.ProfileModel;
 import it.bitrule.chorpi.support.object.Support;
@@ -52,6 +53,7 @@ public final class ChorpiPlugin extends PluginBase {
         );
 
         this.getServer().getPluginManager().registerEvents(new PlayerAsyncPreLoginListener(), this);
+        this.getServer().getPluginManager().registerEvents(new ServerResetListener(), this);
         this.getServer().getPluginManager().registerEvents(new PlayerQuitListener(), this);
 
         this.getServer().getCommandMap().register("support", new SupportCommand("support", "Open the support menu."));

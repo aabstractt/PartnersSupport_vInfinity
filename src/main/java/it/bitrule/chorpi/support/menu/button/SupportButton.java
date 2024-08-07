@@ -30,6 +30,8 @@ public final class SupportButton implements Button, ButtonClickable {
         Item item = new ItemSkull(ItemSkull.HEAD)
                 .setCustomName(TextFormat.colorize(this.support.getColouredName()));
 
+        String lore;
+
         ProfileModel profileModel = ChorpiPlugin.getInstance()
                 .getProfileModelObjectCache()
                 .findById(player.getLoginChainData().getXUID())
@@ -38,10 +40,13 @@ public final class SupportButton implements Button, ButtonClickable {
         String supportedName = profileModel != null ? profileModel.getSupportedName() : null;
         long since = profileModel != null ? DateUtils.parseDate(profileModel.getSupportedAt()) : -1L;
         if (profileModel != null && supportedName != null && System.currentTimeMillis() - since < (86400L * 1000L)) {
-            item.setLore(TextFormat.colorize(TextFormat.colorize("&r&cYour support is already used\n&r&cwith " + supportedName)));
+            lore = "&r&cYour support is already used\n&r&cwith " + supportedName;
         } else {
-            item.setLore(TextFormat.colorize("&r&7\n&r&6Click to support your\n&r&6favorite &d&lPartner&r&6!\n&d&r\n&7- &aSupports: &7" + this.support.getClickCount()));
+            lore = "&r&7\n&r&6Click to support your\n&r&6favorite &d&lPartner&r&6!";
         }
+
+        lore += "\n&d&r\n&7- &aSupports: &7" + this.support.getClickCount();
+        item.setLore(TextFormat.colorize(lore));
 
         return item;
     }
@@ -74,6 +79,8 @@ public final class SupportButton implements Button, ButtonClickable {
         this.support.setClickCount(this.support.getClickCount() + 1);
 
         source.sendMessage(TextFormat.colorize("&r&6You have supported " + this.support.getColouredName() + "&r&6!"));
+
+        Server.getInstance().broadcastMessage(TextFormat.colorize("&9&lSupport &8>&r &d" + source.getName() + "&a successfully supported to " + this.support.getColouredName()));
 
         ChorpiPlugin.getInstance().getMainSupportMenu().load();
 

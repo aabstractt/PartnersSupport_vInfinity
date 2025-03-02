@@ -21,12 +21,16 @@ repositories {
 }
 
 dependencies {
+    compileOnly(files("lib/powernukkitx.jar"))
+
     compileOnly(libs.annotations.get())
-    compileOnly(libs.mot.get())
 
     compileOnly(libs.commandapiNukkit.get())
     compileOnly(libs.stray.common.get())
+    compileOnly(libs.stray.utils.get())
+
     compileOnly(libs.miwiklark.get())
+    compileOnly(libs.gson.get())
     compileOnly(libs.menuapi.get())
     compileOnly(libs.chorpi.get())
 

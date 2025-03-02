@@ -3,7 +3,7 @@ package it.bitrule.chorpi.support.menu.button;
 import cn.nukkit.Player;
 import cn.nukkit.Server;
 import cn.nukkit.item.Item;
-import cn.nukkit.item.ItemSkull;
+import cn.nukkit.item.ItemPlayerHead;
 import cn.nukkit.utils.TextFormat;
 import it.bitrule.chorpi.support.ChorpiPlugin;
 import it.bitrule.chorpi.support.object.ProfileModel;
@@ -27,7 +27,7 @@ public final class SupportButton implements Button, ButtonClickable {
 
     @Override
     public @NonNull Item toNukkitItem(@NonNull Player player) {
-        Item item = new ItemSkull(ItemSkull.HEAD)
+        Item item = new ItemPlayerHead()
                 .setCustomName(TextFormat.colorize(this.support.getColouredName()));
 
         String lore;
@@ -87,7 +87,7 @@ public final class SupportButton implements Button, ButtonClickable {
         Promise.runAsync(() -> Miwiklark.getRepository(ProfileModel.class).save(profileModel));
 
         for (String command : this.support.getRewardCommands()) {
-            Server.getInstance().dispatchCommand(
+            Server.getInstance().executeCommand(
                     Server.getInstance().getConsoleSender(),
                     command.replaceAll("<player>", source.getName())
             );

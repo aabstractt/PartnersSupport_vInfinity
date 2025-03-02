@@ -18,8 +18,8 @@ import it.bitrule.stray.common.utils.concurrency.ConcurrentObjectCache;
 import it.bitrule.stray.common.utils.concurrency.ObjectCache;
 import lombok.Getter;
 import lombok.NonNull;
+import org.jetbrains.annotations.Nullable;
 
-import javax.annotation.Nullable;
 import java.util.concurrent.atomic.AtomicInteger;
 
 @Getter

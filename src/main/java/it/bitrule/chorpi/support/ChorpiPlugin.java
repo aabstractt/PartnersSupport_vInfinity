@@ -4,7 +4,6 @@ import cn.nukkit.plugin.PluginBase;
 import cn.nukkit.utils.Config;
 import cn.nukkit.utils.ConfigSection;
 import cn.nukkit.utils.TextFormat;
-import com.google.common.collect.ImmutableMap;
 import it.bitrule.chorpi.Chorpi;
 import it.bitrule.chorpi.support.command.SupportCommand;
 import it.bitrule.chorpi.support.listener.PlayerAsyncPreLoginListener;
@@ -20,6 +19,7 @@ import lombok.Getter;
 import lombok.NonNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
 @Getter
@@ -38,11 +38,13 @@ public final class ChorpiPlugin extends PluginBase {
     private final @NonNull ObjectCache<String, ProfileModel> profileModelObjectCache = new ConcurrentObjectCache<>();
     private final @NonNull ObjectCache<String, Support> supportObjectCache = new ConcurrentObjectCache<>();
 
-    private final @NonNull MainSupportMenu mainSupportMenu = new MainSupportMenu();
+    private @NonNull MainSupportMenu mainSupportMenu;
 
     @Override
     public void onEnable() {
         instance = this;
+
+        this.mainSupportMenu = new MainSupportMenu();
 
         this.saveResource("supports.yml");
 
@@ -89,13 +91,12 @@ public final class ChorpiPlugin extends PluginBase {
         AtomicInteger counter = new AtomicInteger(this.supportObjectCache.size());
         for (Support support : this.supportObjectCache.values()) {
             try {
-                config.set(support.getName(), ImmutableMap.<String, Object>builder()
-                        .put("slot", support.getSlot())
-                        .put("clicks", support.getClickCount())
-                        .put("display-name", support.getColouredName())
-                        .put("reward-commands", support.getRewardCommands())
-                        .build()
-                );
+                config.set(support.getName(), Map.of(
+                        "slot", support.getSlot(),
+                        "clicks", support.getClickCount(),
+                        "display-name", support.getColouredName(),
+                        "reward-commands", support.getRewardCommands()
+                ));
 
                 config.save();
             } finally {

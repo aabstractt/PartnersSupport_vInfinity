@@ -51,33 +51,13 @@ tasks {
     }
 }
 
-var targetJavaVersion = 17
-tasks.withType(JavaCompile::class.java) {
-    sourceCompatibility = JavaVersion.VERSION_17.toString()
-    targetCompatibility = JavaVersion.VERSION_17.toString()
-    options.encoding = "UTF-8"
-
-    if (targetJavaVersion >= 10 || JavaVersion.current().isJava10Compatible) {
-        options.release.set(targetJavaVersion)
-    }
-}
-
-java {
-    val javaVersion = JavaVersion.toVersion(targetJavaVersion)
-    if (JavaVersion.current() < javaVersion) {
-        toolchain {
-            languageVersion.set(JavaLanguageVersion.of(targetJavaVersion));
-        }
-    }
-}
-
 nukkit {
     main = "it.bitrule.chorpi.support.ChorpiPlugin"
-    api = listOf("1.0.0")
+    api = listOf("2.0.0")
     version = "${project.version}"
     authors = listOf("bitrule")
     description = "${findProperty("plugin-description")}"
     name = "${findProperty("plugin-name")}"
 
-    softDepend = listOf("Chorpi", "MenuAPI")
+    softDepend = listOf("Chorpi")
 }
